@@ -1,0 +1,53 @@
+/* styles.css — Gobble Gauntlet page frame.
+   The game itself is one 960x640 canvas. The page around it stays a
+   deep barn green so the bright autumn arena pops, and the canvas
+   scales to the window while keeping its 3:2 shape. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: #23401c;
+  background-image: radial-gradient(ellipse at 50% 30%, #2e5524 0%, #1c3517 70%);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+
+#stage-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+#game-canvas {
+  width: min(98vw, calc(98vh * 1.5));
+  height: auto;
+  aspect-ratio: 3 / 2;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), 0 0 0 4px #3a2410;
+  background: #f7ead2;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game-canvas:focus-visible {
+  outline: 3px solid #f2b33d;
+  outline-offset: 3px;
+}
+
+#fallback-note {
+  color: #f7ead2;
+  text-align: center;
+  max-width: 560px;
+  margin: 24px auto;
+  font-size: 16px;
+  line-height: 1.5;
+}
